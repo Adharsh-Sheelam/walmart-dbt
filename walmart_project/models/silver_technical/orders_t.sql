@@ -3,7 +3,7 @@
 select
     *,
     current_timestamp() as processed_at
-from {{ source('walmart_databricks', 'orders') }}
+from {{ ref('stg_orders') }}
 where is_active = 'Y'
 {% if is_incremental() %}
     and updated_timestamp >= (

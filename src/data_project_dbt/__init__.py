@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from data-project-dbt!")
+"""Python package for the Walmart dbt project."""
