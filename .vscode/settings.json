@@ -4,5 +4,6 @@
     "*.yml": "jinja-yaml",
     "*.yaml": "jinja-yaml"
   },
-  "dbt.perspectiveTheme": "Pro Dark"
+  "dbt.perspectiveTheme": "Pro Dark",
+  "files.autoSave": "afterDelay"
 }
