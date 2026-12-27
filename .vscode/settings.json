@@ -5,5 +5,9 @@
     "*.yaml": "jinja-yaml"
   },
   "dbt.perspectiveTheme": "Pro Dark",
-  "files.autoSave": "afterDelay"
+  "files.autoSave": "afterDelay",
+  "editor.inlineSuggest.enabled": true,
+  "github.copilot.enable": {
+    "jinja-sql": true
+  }
 }
