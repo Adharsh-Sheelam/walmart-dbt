@@ -1,7 +1,7 @@
 [project]
 name = "data-project-dbt"
 version = "0.1.0"
-description = "Add your description here"
+description = "Walmart retail transformations using dbt and Databricks"
 readme = "README.md"
 authors = [
     { name = "Adharsh", email = "144654013+Adharsh-Sheelam@users.noreply.github.com" }
@@ -10,7 +10,6 @@ requires-python = ">=3.11"
 dependencies = [
     "dbt-core>=1.12.8",
     "dbt-databricks>=1.13.2",
-    "pg8000>=1.31.8,<2",
 ]
 
 [project.scripts]

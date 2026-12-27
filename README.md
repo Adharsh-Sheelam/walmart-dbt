@@ -15,10 +15,14 @@ This project is a work in progress for transforming Walmart retail data in Datab
    uv run dbt build --profiles-dir .
    ```
 
-The source configuration expects the `customers`, `employees`, `order_items`, `orders`, `products`, and `stores` tables in the Databricks `walmart.bronze` schema. Adjust the source configuration to match your environment. dbt transforms existing tables; it does not ingest or stream data into them.
+The source configuration expects the `customers`, `employees`, `order_items`, `orders`, `products`, and `stores` tables in the Databricks `walmart.bronze` schema. Adjust the source configuration to match your environment. dbt transforms existing tables; it does not ingest or stream data into them. Source data and credentials are not committed to this repository.
 
-## Existing PostgreSQL loader
+## Orders model
 
-The repository also retains the earlier `load_data.py` and schema DDL. Its CSV input files are not included in Git. To use that optional loader, supply compatible CSV files under `wallmart dataset/data/` and configure the database connection. This loader is separate from the Databricks dbt pipeline.
+`orders_t` incrementally processes active orders using `updated_timestamp` as a watermark and `order_id` as the merge key. dbt tests check that the resulting order IDs are present and unique. Changes older than the current watermark, records with null update timestamps, and orders that become inactive need a defined handling strategy; the current incremental model does not reconcile them. A full refresh rebuilds the model from the active source rows:
 
-The project does not currently include a scheduler or a streaming ingestion service.
+```sh
+uv run dbt build --select orders_t --full-refresh --profiles-dir .
+```
+
+Ingestion, scheduling, and the required data freshness are yet to be decided. Until then, run the project manually; this is not a streaming pipeline.

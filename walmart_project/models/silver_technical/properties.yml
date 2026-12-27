@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: orders_t
+    description: Active orders from the Walmart bronze layer.
+    columns:
+      - name: order_id
+        description: Unique identifier for an order.
+        data_tests:
+          - not_null
+          - unique
