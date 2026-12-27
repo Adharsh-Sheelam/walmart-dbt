@@ -1,0 +1,17 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# dbt credentials and generated files
+walmart_project/profiles.yml
+target/
+dbt_packages/
+logs/
+debug.log
